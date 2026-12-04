@@ -111,12 +111,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-con
 .plans{display:flex;gap:8px;margin-bottom:16px}
 .plan{flex:1;font-weight:700;font-size:13px;cursor:pointer;border-radius:12px;padding:12px 6px;color:#fff;border:1px solid #3a2a66;background:transparent}
 .plan.on{background:#8b2cf5;border-color:#ffc928}
-.sp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.sp{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;border-radius:12px;padding:10px 4px;color:#fff;border:1px solid #3a2a66;background:transparent;font-size:12px;line-height:1.3}
-.sp b{font-size:14px;color:#ffc928}
-.sp i{font-style:normal;font-size:10.5px;color:#b9aedb;min-height:13px}
-.sp.on{background:#8b2cf5;border-color:#ffc928}
-.sp.on i{color:#fff}
 .buy{display:block;text-align:center;margin-top:16px;background:#8b2cf5;color:#fff;font-weight:700;padding:14px;border-radius:12px;font-size:14px}
 .rg-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:22px 0 16px}
 .rg-s div{background:#1a1135;border:1px solid #3a2a66;border-radius:16px;padding:14px;font-size:13px;line-height:1.5;color:#d6ccf0}
@@ -809,9 +803,7 @@ header nav > :nth-child(5) {
     gem: [["✨ Inteligencia artificial avanzada", "Acceso a los modelos y herramientas avanzadas de Gemini incluidos en la modalidad contratada."], ["🎨 Generación de imágenes", "Crea y edita imágenes mediante las funciones de inteligencia artificial disponibles en el plan."], ["☁️ Almacenamiento de Google One", "Hasta 5 TB de almacenamiento en Google Drive, Gmail y Google Fotos, siempre que esta capacidad forme parte de la activación efectivamente suministrada."], ["📧 Integración con Google", "Acceso a funciones compatibles de Gemini en Gmail, Documentos y otras herramientas de Google, según la disponibilidad y los límites del plan."], ["🎁 Beneficios adicionales", "Acceso a beneficios adicionales de Google AI Pro que correspondan al plan y estén disponibles para la cuenta y región del cliente."]],
     adobe: [["Más de 20 aplicaciones", "Herramientas creativas para diseño gráfico, ilustración, fotografía, edición audiovisual y otros proyectos."], ["Activación en tu cuenta personal", "La activación se coordina en la cuenta personal de Adobe del cliente. No se entrega una cuenta compartida."], ["Hasta dos dispositivos", "Permite mantener la sesión iniciada en hasta dos computadoras compatibles, con uso activo en una computadora a la vez, conforme a las condiciones de Adobe."], ["Windows y macOS", "Compatible con equipos que cumplan los requisitos de las aplicaciones."]]
   };
-  BEN.spotify = [["Música sin anuncios", "Escucha tu música sin interrupciones publicitarias"], ["Descargas sin conexión", "Descarga canciones y contenido compatible para escucharlos sin conexión."], ["Acceso instantáneo", "Se entrega al cliente correo y contraseña de la cuenta."], ["Planes flexibles", "Elige entre 1, 2, 3, 4, 5 o 6 meses."]];
-  INFO.spotify = ["Información importante", [["📅 Duración", "El período depende del plan que elijas: de 1 a 6 meses, con precio total fijo para cada plan."], ["📌 Activación y condiciones", "Recordar que el acceso es solo para 1 dispositivo. Las características, restricciones y condiciones de activación y garantía deben confirmarse con EL TÍO GOAT antes de la compra."], ["💜 Atención y soporte", "Si experimentas alguna incidencia, comunícate directamente con EL TÍO GOAT para revisar las opciones de soporte."]]];
-  var BNOTE = { spotify: "Escoge el plan que mejor te convenga.", gem: "Los beneficios corresponden al plan Google AI Pro y se ofrecen según lo confirmado para la modalidad suministrada.", adobe: "Los beneficios se muestran en la medida en que correspondan al plan efectivamente suministrado." };
+  var BNOTE = { gem: "Los beneficios corresponden al plan Google AI Pro y se ofrecen según lo confirmado para la modalidad suministrada.", adobe: "Los beneficios se muestran en la medida en que correspondan al plan efectivamente suministrado." };
 
   /* ===== Datos de productos =====
      [id, tipo, categoría, nombre, modalidad, precio (null = consultar), duración, imagen, "qué incluye", palabras clave] */
@@ -825,9 +817,7 @@ header nav > :nth-child(5) {
     ["prime", "std", "Streaming", "Prime Video", "Acceso a un perfil", 9.9, "30 días", "prime_video.png", "Acceso a un perfil de Prime Video durante 30 días."],
     ["hbo", "std", "Streaming", "HBO Max Platinum", "Acceso a un perfil", 10.5, "30 días", "hbo_max_platinum.png", "Acceso a un perfil del plan HBO Max Platinum durante 30 días."],
     ["paramount", "std", "Streaming", "Paramount+ Premium", "Acceso a un perfil", 9.9, "30 días", "paramount_+_premium.png", "Acceso a un perfil del plan Paramount+ Premium durante 30 días."],
-    ["spotify", "spotify", "Streaming", "Spotify Premium", "Planes de 1 a 6 meses", 12.9, "", "spotify_premium.png", "Disfruta de Spotify Premium durante el período contratado, con acceso a música sin anuncios, descargas para escuchar sin conexión y otras funciones incluidas en la modalidad de Spotify Premium suministrada.", "música musica", [[1, 12.9], [2, 19.9], [3, 27.9], [4, 35.9], [5, 42.9], [6, 49.9]], true],
     ["crunchyroll", "std", "Anime", "Crunchyroll Mega Fan", "Acceso a un perfil", 10.0, "30 días", "crunchyroll_mega_fan.png", "Acceso a un perfil del plan Crunchyroll Mega Fan durante 30 días."],
-    ["youtube", "yt", "Streaming", "YouTube Premium", "Incluye YouTube Music", 10.5, "30 días", "youtube_premium.png", "Acceso a YouTube Premium y YouTube Music durante 30 días, activados en la cuenta de Google que proporcione el cliente."],
     ["canva", "canva", "Diseño y Productividad", "Canva Pro", "Acceso mediante tu correo", 9.9, "1 año (12 meses)", "canva_pro.png", "Acceso a Canva Pro durante un año mediante una invitación enviada al correo electrónico que proporcione el cliente."],
     ["adobe", "adobe", "Diseño y Productividad", "Adobe Creative Cloud", "Suite creativa · Planes de 4, 8 y 12 meses", null, "", "adobe_creative_cloud.png", "Acceso a más de 20 aplicaciones creativas de Adobe, incluyendo Photoshop, Illustrator, Premiere Pro, After Effects y otras herramientas de diseño, fotografía y edición de video, según el plan contratado.", "photoshop illustrator premiere after effects diseño productividad"],
     ["capcut", "std", "Diseño y Productividad", "CapCut", "Acceso para un dispositivo", 12.9, "30 días", "capcut.png", "Acceso a las funciones del plan contratado de CapCut para un dispositivo durante 30 días, sujeto a confirmación de la modalidad."],
@@ -846,16 +836,15 @@ header nav > :nth-child(5) {
     ["ml2901", "mlr", "Gaming", "Mobile Legends - 2,901 diamantes", RID, 164.9, "", "ml_2901_diamantes.png", mi("2,901")],
     ["ml5532", "mlr", "Gaming", "Mobile Legends - 5,532 diamantes", RID, 299.9, "", "ml_5532_diamantes.png", mi("5,532")],
     ["mlpase", "mlw", "Gaming", "Mobile Legends - Pase semanal", RID, 6.5, "7 días", "ml_pase_semanal.png", "Activación del Pase Semanal de Diamantes de Mobile Legends en tu cuenta de jugador, utilizando el ID de jugador y servidor que nos proporciones. Incluye los beneficios correspondientes durante sus siete días de vigencia, según las condiciones del juego."]
-  ].map(function (a) { return { id: a[0], type: a[1], cat: a[2], name: a[3], mod: a[4], price: a[5], dur: a[6], img: a[7], inc: a[8], kw: a[9] || "", plans: a[10] || null, from: !!a[11] }; });
+  ].map(function (a) { return { id: a[0], type: a[1], cat: a[2], name: a[3], mod: a[4], price: a[5], dur: a[6], img: a[7], inc: a[8], kw: a[9] || "" }; });
 
   /* ===== Mensaje de WhatsApp generado desde el producto ===== */
   function buildMsg(p, plan) {
-    if (p.type === "spotify") return HI + "Quiero consultar la compra de Spotify Premium por " + plan[0] + (plan[0] === 1 ? " mes" : " meses") + " a S/" + plan[1].toFixed(2) + ". ¿Me confirmas la disponibilidad y cómo se realiza la activación?";
     var pr = p.price === null ? "" : "S/" + p.price.toFixed(2);
     if (p.type === "adobe") return HI + (plan ? "Me interesa Adobe Creative Cloud por " + plan + " meses. ¿Podrías indicarme el precio actual, la disponibilidad y cómo realizar la activación?" : "Me interesa Adobe Creative Cloud. ¿Podrías indicarme los precios actuales de los planes de 4, 8 y 12 meses y cómo realizar la activación?");
     if (p.type === "ffm") return HI + "Quiero comprar la membresía mensual de Free Fire por " + pr + ". ¿Me indicas cómo realizar la activación?";
     if (p.type === "gem") return HI + "Quiero comprar " + p.name + " por " + pr + ". ¿Me indicas cómo realizar la activación en mi cuenta de Google?";
-    var fin = (p.type === "ffr" || p.type === "mlr") ? "recarga" : (p.type === "mlw" || p.type === "yt") ? "activación" : "compra";
+    var fin = (p.type === "ffr" || p.type === "mlr") ? "recarga" : (p.type === "mlw") ? "activación" : "compra";
     return HI + "Quiero comprar " + p.name + " por " + pr + ". ¿Me indicas cómo realizar la " + fin + "?";
   }
 
@@ -868,7 +857,6 @@ header nav > :nth-child(5) {
     return h + '</div>';
   }
   function priceHtml(p, big) {
-    if (p.from) return '<span>Desde </span><b style="font-size:' + big + 'px">S/' + p.price.toFixed(2) + '</b>';
     if (p.price === null) return '<b class="q" style="font-size:20px">Consultar precio</b>';
     return '<b style="font-size:' + big + 'px">S/' + p.price.toFixed(2) + '</b>' + (p.dur ? ' · ' + p.dur : '');
   }
@@ -931,13 +919,7 @@ header nav > :nth-child(5) {
     var plan = null;
     var h = '<div class="mh"><h2 id="pm-t">' + p.name + '</h2><button type="button" class="x-btn" id="pm-x" aria-label="Cerrar">✕</button></div>';
     h += '<div class="mi">' + imgTag(p) + '</div><div class="mm">';
-    h += '<p style="margin:0">' + p.mod + '</p><p class="pr" id="pm-price" style="margin:4px 0 ' + (p.plans ? "4" : "16") + 'px">' + priceHtml(p, 26) + '</p>';
-    if (p.plans) {
-      var TG = { 1: "Plan básico", 3: "Intermedia", 6: "Mayor ahorro mensual" };
-      h += '<p id="pm-avg" style="margin:0 0 14px;font-size:12px;color:#b9aedb"></p><h3 style="margin-bottom:8px">Elige tu plan</h3><div class="sp-g">';
-      p.plans.forEach(function (pl, i) { h += '<button type="button" class="sp' + (i === 0 ? " on" : "") + '" data-i="' + i + '"><span>' + pl[0] + (pl[0] === 1 ? " mes" : " meses") + '</span><b>S/' + pl[1].toFixed(2) + '</b><i>' + (TG[pl[0]] || "") + '</i></button>'; });
-      h += '</div><div style="margin-bottom:16px"></div>';
-    }
+    h += '<p style="margin:0">' + p.mod + '</p><p class="pr" id="pm-price" style="margin:4px 0 ' + "16" + 'px">' + priceHtml(p, 26) + '</p>';
     if (p.type === "adobe") h += '<h3 style="margin-bottom:8px">Elige tu plan</h3><div class="plans"><button type="button" class="plan" data-d="4">4 meses</button><button type="button" class="plan" data-d="8">8 meses</button><button type="button" class="plan" data-d="12">12 meses</button></div>';
     if (p.type === "gpt") h += '<h3>Información general</h3><p>ChatGPT Plus — Acceso por 30 días. Categoría: Inteligencia Artificial.</p>';
     h += '<h3>¿Qué incluye?</h3><p>' + p.inc + '</p>';
@@ -948,7 +930,7 @@ header nav > :nth-child(5) {
     }
     var inf = INFO[p.type]; h += box(inf[0], inf[1]);
     h += '<h3>Atención y soporte</h3><p style="margin:0">' + (p.type === "gpt" ? "Consultas generales por WhatsApp Business." : "Consultas e incidencias por WhatsApp Business.") + '</p>';
-    h += '<a class="buy" id="pm-buy" href="' + wa(buildMsg(p, p.plans ? p.plans[0] : null)) + '" target="_blank" rel="noopener noreferrer">💬 ' + (p.price === null ? "Consultar precio por WhatsApp" : "Comprar por WhatsApp") + '</a></div>';
+    h += '<a class="buy" id="pm-buy" href="' + wa(buildMsg(p, null)) + '" target="_blank" rel="noopener noreferrer">💬 ' + (p.price === null ? "Consultar precio por WhatsApp" : "Comprar por WhatsApp") + '</a></div>';
     $("pm-d").innerHTML = h;
     $("pm-x").addEventListener("click", closeModal);
     Array.prototype.forEach.call($("pm-d").querySelectorAll(".plan"), function (b) {
@@ -961,17 +943,6 @@ header nav > :nth-child(5) {
         $("pm-buy").href = wa(buildMsg(p, plan));
       });
     });
-    if (p.plans) {
-      var setPlan = function (i) {
-        var pl = p.plans[i];
-        Array.prototype.forEach.call($("pm-d").querySelectorAll(".sp"), function (x) { x.classList.toggle("on", x.getAttribute("data-i") === String(i)); });
-        $("pm-price").innerHTML = '<b style="font-size:26px">S/' + pl[1].toFixed(2) + '</b> · ' + pl[0] + (pl[0] === 1 ? " mes" : " meses");
-        $("pm-avg").textContent = "Promedio: S/" + (pl[1] / pl[0]).toFixed(2) + " por mes (el precio total es el del plan elegido)";
-        $("pm-buy").href = wa(buildMsg(p, pl));
-      };
-      Array.prototype.forEach.call($("pm-d").querySelectorAll(".sp"), function (b) { b.addEventListener("click", function () { setPlan(Number(b.getAttribute("data-i"))); }); });
-      setPlan(0);
-    }
     openModal($("pm"), "pm-x");
   }
   $("grid").addEventListener("click", function (e) {
