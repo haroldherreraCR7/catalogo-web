@@ -621,7 +621,125 @@ header nav > :nth-child(5) {
   }
 
 }
+/* ===== MODO NAVIDEÑO | EL TÍO GOAT ===== */
 
+.christmas-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.christmas-bulb {
+    width: 10px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--color);
+    box-shadow: 0 0 15px var(--color),
+                0 0 25px var(--color);
+    animation: christmasGlow 1.8s infinite alternate;
+    animation-delay: var(--delay);
+}
+
+@keyframes christmasGlow {
+    0% { opacity: 0.35; }
+    100% { opacity: 1; }
+}
+
+/* ===== COPOS DE NIEVE ===== */
+
+.christmas-snow {
+    position: fixed;
+    top: -30px;
+    color: white;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.7;
+    animation: christmasFall linear infinite;
+}
+
+@keyframes christmasFall {
+    from {
+        transform: translateY(-30px) rotate(0deg);
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ===== MENSAJE NAVIDEÑO ===== */
+
+.christmas-banner {
+    background: linear-gradient(90deg, #25124d,
+                #512080, #25124d);
+    border-bottom: 1px solid #ffc928;
+    color: #ffc928;
+    text-align: center;
+    padding: 14px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ===== ÁRBOLES DECORATIVOS ===== */
+
+.christmas-tree {
+    position: fixed;
+    bottom: 20px;
+    font-size: 65px;
+    z-index: 40;
+    pointer-events: none;
+    filter: drop-shadow(0 0 15px #ffc92866);
+}
+
+.christmas-tree.left {
+    left: 20px;
+}
+
+.christmas-tree.right {
+    right: 20px;
+}
+
+/* ===== ADAPTACIÓN PARA CELULARES ===== */
+
+@media (max-width: 640px) {
+    .christmas-tree {
+        font-size: 32px;
+        bottom: 10px;
+    }
+
+    .christmas-tree.left {
+        left: 5px;
+    }
+
+    .christmas-tree.right {
+        right: 5px;
+    }
+
+    .christmas-bulb {
+        width: 6px;
+        height: 10px;
+    }
+
+    .christmas-banner {
+        font-size: 10px;
+        padding: 12px 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-snow {
+        display: none;
+    }
+
+    .christmas-bulb {
+        animation: none;
+    }
+}
 </style>
 </head>
 <body>
@@ -984,6 +1102,136 @@ var BNOTE = {
   $("wa-ref").href = wa(HI + "Ya soy cliente y quiero solicitar mi código para participar en Recomienda y gana");
 
   render();
+})();
+</script>
+  <script>
+/* ===== CHRISTMAS ENGINE | EL TÍO GOAT ===== */
+
+(function () {
+    "use strict";
+
+    const CONFIG = {
+        timezone: "America/Lima",
+        activeMonth: 12,
+        desktopSnow: 35,
+        mobileSnow: 15,
+        lightCount: 36,
+        colors: [
+            "#ff4444",
+            "#22dd77",
+            "#ffc928",
+            "#8b2cf5",
+            "#44ccff"
+        ]
+    };
+
+    function isChristmasSeason() {
+        const month = new Intl.DateTimeFormat("en-US", {
+            timeZone: CONFIG.timezone,
+            month: "numeric"
+        }).format(new Date());
+
+        return Number(month) === CONFIG.activeMonth;
+    }
+
+    function createLights() {
+        const lights = document.createElement("div");
+        lights.className = "christmas-lights";
+
+        for (let i = 0; i < CONFIG.lightCount; i++) {
+            const bulb = document.createElement("span");
+            bulb.className = "christmas-bulb";
+
+            bulb.style.setProperty(
+                "--color",
+                CONFIG.colors[i % CONFIG.colors.length]
+            );
+
+            bulb.style.setProperty(
+                "--delay",
+                `${Math.random() * 2}s`
+            );
+
+            lights.appendChild(bulb);
+        }
+
+        return lights;
+    }
+
+    function createSnow(container) {
+        const mobile = window.innerWidth <= 640;
+        const amount = mobile
+            ? CONFIG.mobileSnow
+            : CONFIG.desktopSnow;
+
+        for (let i = 0; i < amount; i++) {
+            const snow = document.createElement("span");
+
+            snow.className = "christmas-snow";
+            snow.textContent = ["❄", "❅", "❆", "·"][i % 4];
+
+            snow.style.left = `${Math.random() * 100}vw`;
+            snow.style.fontSize = `${8 + Math.random() * 14}px`;
+            snow.style.animationDuration =
+                `${8 + Math.random() * 12}s`;
+
+            snow.style.animationDelay =
+                `${-Math.random() * 20}s`;
+
+            container.appendChild(snow);
+        }
+    }
+
+    function enableChristmas() {
+        if (document.getElementById("christmas-mode")) {
+            return;
+        }
+
+        const container = document.createElement("div");
+        container.id = "christmas-mode";
+        container.setAttribute("aria-hidden", "true");
+
+        container.appendChild(createLights());
+        createSnow(container);
+
+        container.insertAdjacentHTML("beforeend", `
+            <div class="christmas-tree left">🎄</div>
+            <div class="christmas-tree right">🎄</div>
+        `);
+
+        document.body.appendChild(container);
+
+        const banner = document.createElement("div");
+        banner.id = "christmas-message";
+        banner.className = "christmas-banner";
+
+        banner.textContent =
+            "🎄 ¡Felices fiestas, mi King! " +
+            "EL TÍO GOAT te desea una Feliz Navidad 🎁";
+
+        document.body.prepend(banner);
+
+        console.log("[GOAT] Christmas Mode: ACTIVE");
+    }
+
+    function disableChristmas() {
+        document.getElementById("christmas-mode")?.remove();
+        document.getElementById("christmas-message")?.remove();
+    }
+
+    function updateSeason() {
+        if (isChristmasSeason()) {
+            enableChristmas();
+        } else {
+            disableChristmas();
+        }
+    }
+
+    updateSeason();
+
+    // Comprobar la fecha cada 30 segundos.
+    setInterval(updateSeason, 30000);
+
 })();
 </script>
 </body>
