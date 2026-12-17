@@ -796,14 +796,28 @@ header nav > :nth-child(5) {
     adobe: ["Información importante sobre tu activación", [["Duración", "Elige un plan de 4, 8 o 12 meses."], ["Cuenta personal", "La activación se coordina utilizando tu cuenta de Adobe."], ["Aplicaciones instaladas", "Si ya tienes programas de Adobe instalados, normalmente no es necesario reinstalarlos. En algunos casos basta con cerrar sesión y volver a iniciarla."], ["Tus proyectos", "Se recomienda conservar copias de seguridad. La activación no es una garantía absoluta sobre la conservación de todos los archivos, especialmente los almacenados en la nube."], ["Precio", "Las tarifas y la disponibilidad se confirman directamente por WhatsApp antes del pago."], ["Soporte", "Ante cualquier incidencia, comunícate con EL TÍO GOAT."]]],
     yt: ["Condiciones de uso", [["📱 Dispositivos", "Acceso permitido en hasta dos dispositivos."], ["👤 Cuenta del cliente", "La activación se realiza en la cuenta de Google facilitada por el cliente."], ["⚠️ Requisito de elegibilidad", "Para esta modalidad, la cuenta no debe haber pertenecido anteriormente a un plan familiar, según las condiciones del servicio ofrecido."]]],
     canva: ["Condiciones de uso", [["Atención ante incidencias", "💜 Si experimentas alguna incidencia, comunícate primero con EL TÍO GOAT para consultar las opciones de soporte disponibles."], ["Información importante", "Las características, restricciones y condiciones de garantía deben confirmarse antes de la compra."]]],
-    gpt: ["Condiciones de uso", [["", "📌 Esta modalidad corresponde a un perfil dentro de una cuenta compartida. Las características, restricciones y condiciones de garantía deben confirmarse antes de la compra."]]],
+    gpt: ["Condiciones de uso", [
+    ["💬 Límites de uso", "Las consultas y el acceso a modelos avanzados están sujetos a los límites establecidos por la plataforma."],
+    ["🎨 Generación de imágenes", "La generación de imágenes cuenta con límites de uso que pueden variar según la actividad y disponibilidad del servicio."],
+    ["⏳ Renovación de límites", "En caso de alcanzar un límite de uso, deberás esperar hasta que la plataforma restablezca la disponibilidad de la función."],
+    ["💜 Atención y soporte", "Ante cualquier duda o inconveniente, comunícate directamente con EL TÍO GOAT."]
+]],
     std: ["Condiciones de uso", [["", "📱 <b>Uso en un solo dispositivo.</b> El acceso ofrecido está previsto para utilizarse en un único dispositivo durante el período contratado de 30 días."], ["", "⚠️ No se permite utilizar el mismo acceso en otros dispositivos bajo las condiciones comunicadas por nuestro proveedor. Cambiar de dispositivo podría ocasionar problemas de acceso o restricciones."], ["", "💜 Si experimentas alguna incidencia, comunícate primero con EL TÍO GOAT para consultar las opciones de soporte disponibles."], ["", "📌 Las características, restricciones y condiciones de garantía deben confirmarse antes de la compra."]]]
   };
   var BEN = {
+    canva: [
+    ["🎨 Herramientas premium", "Acceso a las herramientas de diseño disponibles en Canva Educación."],
+    ["🖼️ Recursos de diseño", "Plantillas, imágenes, videos y elementos premium incluidos en el plan educativo."],
+    ["📊 Creación de contenido", "Diseña presentaciones, documentos, infografías y otros materiales educativos."],
+    ["✨ Edición avanzada", "Acceso a las funciones de edición premium disponibles según las condiciones del plan."]
+],
     adobe: [["Más de 20 aplicaciones", "Herramientas creativas para diseño gráfico, ilustración, fotografía, edición audiovisual y otros proyectos."], ["Activación en tu cuenta personal", "La activación se coordina en la cuenta personal de Adobe del cliente. No se entrega una cuenta compartida."], ["Hasta dos dispositivos", "Permite mantener la sesión iniciada en hasta dos computadoras compatibles, con uso activo en una computadora a la vez, conforme a las condiciones de Adobe."], ["Windows y macOS", "Compatible con equipos que cumplan los requisitos de las aplicaciones."]]
   };
-  var BNOTE = { gem: "Los beneficios corresponden al plan Google AI Pro y se ofrecen según lo confirmado para la modalidad suministrada.", adobe: "Los beneficios se muestran en la medida en que correspondan al plan efectivamente suministrado." };
-
+var BNOTE = {
+    canva: "Los beneficios y funciones están sujetos a las condiciones y límites establecidos por Canva Educación.",
+    gem: "Los beneficios corresponden al plan Google AI Pro.",
+    adobe: "Los beneficios son iguales para cualquiera de los planes."
+};
   /* ===== Datos de productos =====
      [id, tipo, categoría, nombre, modalidad, precio (null = consultar), duración, imagen, "qué incluye", palabras clave] */
   function ri(n) { return "Recarga de " + n + " diamantes directamente a tu cuenta de Free Fire, utilizando el ID de jugador que nos proporciones."; }
@@ -815,8 +829,8 @@ header nav > :nth-child(5) {
     ["prime", "std", "Streaming", "Prime Video", "Acceso a un perfil", 9.9, "30 días", "prime_video.png", "Acceso a un perfil de Prime Video durante 30 días."],
     ["hbo", "std", "Streaming", "HBO Max Platinum", "Acceso a un perfil", 10.5, "30 días", "hbo_max_platinum.png", "Acceso a un perfil del plan HBO Max Platinum durante 30 días."],
     ["paramount", "std", "Streaming", "Paramount+ Premium", "Acceso a un perfil", 9.9, "30 días", "paramount_+_premium.png", "Acceso a un perfil del plan Paramount+ Premium durante 30 días."],
-    ["crunchyroll", "std", "Anime", "Crunchyroll Mega Fan", "Acceso a un perfil", 10.0, "30 días", "crunchyroll_mega_fan.png", "Acceso a un perfil del plan Crunchyroll Mega Fan durante 30 días."],
-    ["canva", "canva", "Diseño y Productividad", "Canva Pro", "Acceso mediante tu correo", 9.9, "1 año (12 meses)", "canva_pro.png", "Acceso a Canva Pro durante un año mediante una invitación enviada al correo electrónico que proporcione el cliente."],
+    ["crunchyroll", "std", "Anime", "Crunchyroll Mega Fan", "Acceso a un perfil", 10.0, "30 días", "crunchyroll_mega_fan.png", "Acceso a un perfil del plan Crunchyroll Mega Fan durante 30 días."]
+    ["canva", "canva", "Diseño y Productividad", "Canva Educación (EDU)", "Acceso mediante tu correo", 9.9, "1 año (12 meses)", "canva_pro.png", "Acceso a herramientas y recursos premium de Canva mediante una invitación a un equipo educativo directo a tu correo."],
     ["adobe", "adobe", "Diseño y Productividad", "Adobe Creative Cloud", "Suite creativa · Planes de 4, 8 y 12 meses", null, "", "adobe_creative_cloud.png", "Acceso a más de 20 aplicaciones creativas de Adobe, incluyendo Photoshop, Illustrator, Premiere Pro, After Effects y otras herramientas de diseño, fotografía y edición de video, según el plan contratado.", "photoshop illustrator premiere after effects diseño productividad"],
     ["capcut pro", "std", "Diseño y Productividad", "CapCut Pro", "Acceso para un dispositivo", 14.5, "30 días", "capcut.png", "Acceso a las funciones del plan contratado de CapCut Pro para un dispositivo durante 30 días, sujeto a confirmación de la modalidad."],
     ["chatgpt", "gpt", "Inteligencia Artificial", "ChatGPT Plus", "Perfil en cuenta compartida", 17.9, "30 días", "chat_gpt_plus.png", "ChatGPT Plus es un perfil dentro de una cuenta compartida, no una cuenta individual propia. Acceso por 30 días.", "ia"],
