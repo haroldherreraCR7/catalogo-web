@@ -1106,7 +1106,93 @@ var BNOTE = {
   $("wa-contact").href = wa("🐐👑 ¡Hola, Tío GOAT! Me gustaría conocer más sobre tus servicios digitales y las opciones disponibles. 🚀");
   $("wa-help").href = wa(HI + "Estoy buscando un producto digital que no encontré en el catálogo. ¿Podrías ayudarme a consultar su disponibilidad y precio?");
   $("wa-ref").href = wa(HI + "Ya soy cliente y quiero solicitar mi código para participar en Recomienda y gana");
+/* ===== ANALYTICS | EL TÍO GOAT ===== */
 
+var analyticsProduct = null;
+
+function trackEvent(name, params) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
+}
+
+function productData(p, plan) {
+  return {
+    product_name: p.name,
+    product_id: p.id,
+    catalog_category: p.cat,
+    plan_duration: plan ? plan + " meses" :
+      (p.dur || "Sin duración seleccionada")
+  };
+}
+
+document.addEventListener("click", function (e) {
+
+  /* Seguimiento de productos */
+  var button = e.target.closest(".vd");
+
+  if (button) {
+    var id = button.getAttribute("data-id");
+
+    analyticsProduct = P.find(function (p) {
+      return p.id === id;
+    });
+
+    if (analyticsProduct) {
+      trackEvent("product_click",
+        productData(analyticsProduct));
+    }
+    return;
+  }
+
+  /* Seguimiento de categorías */
+  var category = e.target.closest("#cats .cat");
+
+  if (category) {
+    trackEvent("category_click", {
+      catalog_category: category.getAttribute("data-c")
+    });
+    return;
+  }
+
+  /* Seguimiento de planes */
+  var plan = e.target.closest("#pm-d .plan");
+
+  if (plan && analyticsProduct &&
+      plan.classList.contains("on")) {
+
+    trackEvent("plan_selected", productData(
+      analyticsProduct,
+      plan.getAttribute("data-d")
+    ));
+    return;
+  }
+
+  /* Seguimiento de WhatsApp */
+  var link = e.target.closest(
+    "#pm-buy, #wa-attn, #wa-empty, #wa-help, #wa-contact, #wa-ref"
+  );
+
+  if (link) {
+    var data = { contact_origin: link.id };
+
+    if (link.id === "pm-buy" && analyticsProduct) {
+
+      var selected =
+        document.querySelector("#pm-d .plan.on");
+
+      data = productData(
+        analyticsProduct,
+        selected ? selected.getAttribute("data-d") : null
+      );
+
+      data.contact_origin = "product";
+    }
+
+    trackEvent("whatsapp_click", data);
+  }
+
+});
   render();
 })();
 </script>
