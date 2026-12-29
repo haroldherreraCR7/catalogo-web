@@ -746,6 +746,37 @@ header nav > :nth-child(5) {
         animation: none;
     }
 }
+
+/* GOAT FLASH — promoción dentro del sitio, conservando el catálogo original. */
+#flash-nav{color:#ffc928;white-space:nowrap;font-weight:800;display:inline-flex;align-items:center;gap:5px}
+#flash-nav.flash-nav-live{background:#ffc928;color:#170d20;border-radius:99px;padding:7px 13px}
+#flash-nav-count{background:#210e39;color:#fff;border-radius:99px;padding:2px 6px;font-size:11px}
+#flash-nav-count[hidden],#flash-status[hidden]{display:none}
+#flash-hero{color:#ffc928;border-color:#ffc92866}
+#ofertas{padding-top:26px;scroll-margin-top:16px}
+.flash-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.flash-heading h2{margin:0;color:#ffc928}.flash-heading p{font-size:13px;color:#b9aedb;margin:0}
+#flash-status{padding:16px 20px;border:1px solid #39265c;background:#150e27;border-radius:14px;color:#d6ccf0;margin:0;font-size:14px}
+#flash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.flash-offer{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:0;border:1px solid #8b2cf56b;border-radius:20px;background:linear-gradient(130deg,#211038,#130e22 75%);overflow:hidden}
+.flash-art{position:relative;background:#170d2b;display:flex;align-items:center;justify-content:center}
+.flash-art .ph{width:100%;aspect-ratio:1/1}.flash-art img{width:100%;height:100%;object-fit:contain}
+.flash-discount{position:absolute;top:12px;left:12px;background:#ffc928;color:#170d20;border-radius:9px;padding:7px 11px;font-size:14px;font-weight:800}
+.flash-info{padding:18px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.flash-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.flash-title h3{font-size:19px;margin:0}.flash-state{font-size:11px;border:1px solid #523c75;color:#cfc4ea;border-radius:99px;padding:4px 8px;white-space:nowrap}.flash-state.live{color:#79e2a0;border-color:#79e2a050}
+.flash-mode,.flash-note{font-size:12px;color:#cfc4ea;margin:0;line-height:1.45}
+.flash-prices{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}.flash-prices del{color:#b9aedb;font-size:14px}.flash-prices strong{color:#ffc928;font-size:32px;line-height:1.1}
+.flash-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.flash-metrics div{border:1px solid #3b2862;background:#1d1232;border-radius:10px;padding:9px;min-width:0}.flash-metrics span{display:block;color:#b9aedb;font-size:11px}.flash-metrics b{display:block;margin-top:4px;color:#fff;font-size:16px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.flash-progress{height:6px;background:#39245c;border-radius:99px;overflow:hidden}.flash-progress i{height:100%;display:block;background:#ffc928}
+.flash-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.flash-actions>*{min-width:0;flex:1;text-align:center;white-space:normal;font-size:13px;font-weight:750;padding:11px 9px;border-radius:10px;cursor:pointer;border:1px solid #8b2cf5}
+.flash-details{background:transparent;color:#fff}.flash-buy{background:#ffc928;color:#1c1128;border-color:#ffc928}.flash-buy:disabled{opacity:.5;cursor:not-allowed}.buy[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.flash-rewards{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:#170d2a;border:1px solid #442277;border-radius:14px;padding:14px 18px;margin-top:16px}
+.flash-rewards strong{font-size:14px;color:#ffc928}.flash-rewards p{color:#d6ccf0;font-size:12px;margin:4px 0 0}.flash-rewards button{border:1px solid #8b2cf5;border-radius:10px;background:#8b2cf5;color:#fff;font-weight:700;padding:10px 13px;cursor:pointer;font-size:13px}
+#flash-modal-note{font-size:13px;color:#ffc928;line-height:1.5;margin:0 0 12px}
+@media(max-width:880px){.flash-offer{grid-template-columns:132px minmax(0,1fr)}}
+@media(max-width:520px){#ofertas{padding-top:22px}.flash-offer{grid-template-columns:1fr}.flash-art{min-height:0;height:152px}.flash-art .ph{width:152px}.flash-info{padding:14px}.flash-prices strong{font-size:30px}.flash-rewards button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -754,6 +785,7 @@ header nav > :nth-child(5) {
   <a href="#top" class="brand"><img src="logo.png" alt="" onerror="this.style.display='none'">EL TÍO GOAT</a>
   <nav>
     <a href="#catalogo">Catálogo</a>
+    <a href="#ofertas" id="flash-nav">⚡ Ofertas <span id="flash-nav-count" hidden></span></a>
     <a href="#porque">Por qué elegirnos</a>
     <a href="#como">Cómo funciona</a>
     <a href="#faq">Preguntas</a>
@@ -769,11 +801,20 @@ header nav > :nth-child(5) {
       <p class="eyebrow">Tu pata de confianza en el mundo digital</p>
       <h1>¡Habla, mi king! Tu mundo digital empieza aquí</h1>
       <p class="lead">Streaming, anime, herramientas creativas y más. Mira productos, precios y condiciones con claridad antes de consultar por WhatsApp.</p>
-      <div class="btns"><a class="gold" href="#catalogo">Explorar catálogo</a><a class="ghost" href="#como">Cómo funciona</a></div>
+      <div class="btns"><a class="gold" href="#catalogo">Explorar catálogo</a><a class="ghost" href="#como">Cómo funciona</a><a class="ghost" id="flash-hero" href="#ofertas">⚡ Ver ofertas</a></div>
     </div>
     <div class="hero-i"><img class="mas" src="hero.png" alt="Logotipo de EL TÍO GOAT con la mascota hámster" onerror="this.style.display='none'"></div>
   </div>
 </div>
+
+<section id="ofertas" aria-labelledby="flash-title">
+  <div class="wrap">
+    <div class="flash-heading"><h2 id="flash-title">⚡ GOAT FLASH · Ofertas</h2><p>Promociones por tiempo limitado</p></div>
+    <p id="flash-status" role="status">Consultando promociones…</p>
+    <div id="flash-grid"></div>
+    <div class="flash-rewards"><div><strong>🎁 Recomienda y gana</strong><p>Gana S/2 de descuento por cada referido que realice una compra válida.</p></div><button id="flash-rewards" type="button">Ver programa de recompensas</button></div>
+  </div>
+</section>
 
 <section id="catalogo">
   <div class="wrap">
@@ -1030,7 +1071,7 @@ var BNOTE = {
   }
   function closeModal() {
     if (!openEl) return;
-    openEl.classList.remove("open"); openEl = null; document.body.style.overflow = "";
+    openEl.classList.remove("open"); flashOpenId=null; openEl = null; document.body.style.overflow = "";
     $("cf").innerHTML = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -1050,11 +1091,12 @@ var BNOTE = {
   });
 
   /* ===== Modal de producto ===== */
-  function openProduct(p) {
+  function openProduct(p, offer) {
+    flashOpenId=offer?offer.offer_id:null;
     var plan = null;
     var h = '<div class="mh"><h2 id="pm-t">' + p.name + '</h2><button type="button" class="x-btn" id="pm-x" aria-label="Cerrar">✕</button></div>';
     h += '<div class="mi">' + imgTag(p) + '</div><div class="mm">';
-    h += '<p style="margin:0">' + p.mod + '</p><p class="pr" id="pm-price" style="margin:4px 0 ' + "16" + 'px">' + priceHtml(p, 26) + '</p>';
+    h += '<p style="margin:0">' + p.mod + '</p><p class="pr" id="pm-price" style="margin:4px 0 ' + "16" + 'px">' + (offer?'<del>'+flashWebPrice(offer.regular_cents)+'</del> <b style="font-size:26px">'+flashWebPrice(offer.promo_cents)+'</b>':priceHtml(p, 26)) + '</p>'+(offer?'<p id="flash-modal-note"></p>':'');
     if (p.type === "adobe") h += '<h3 style="margin-bottom:8px">Elige tu plan</h3><div class="plans"><button type="button" class="plan" data-d="4">4 meses</button><button type="button" class="plan" data-d="8">8 meses</button><button type="button" class="plan" data-d="12">12 meses</button></div>';
     if (p.type === "gpt") h += '<h3>Información general</h3><p>ChatGPT Plus — Acceso por 30 días. Categoría: Inteligencia Artificial.</p>';
     h += '<h3>¿Qué incluye?</h3><p>' + p.inc + '</p>';
@@ -1065,7 +1107,7 @@ var BNOTE = {
     }
     var inf = INFO[p.type]; h += box(inf[0], inf[1]);
     h += '<h3>Atención y soporte</h3><p style="margin:0">' + (p.type === "gpt" ? "Consultas generales por WhatsApp Business." : "Consultas e incidencias por WhatsApp Business.") + '</p>';
-    h += '<a class="buy" id="pm-buy" href="' + wa(buildMsg(p, null)) + '" target="_blank" rel="noopener noreferrer">💬 ' + (p.price === null ? "Consultar precio por WhatsApp" : "Comprar por WhatsApp") + '</a></div>';
+    h += '<a class="buy" id="pm-buy" href="' + wa(offer?flashWebMessage(offer,p):buildMsg(p, null)) + '" target="_blank" rel="noopener noreferrer">💬 ' + (p.price === null ? "Consultar precio por WhatsApp" : "Comprar por WhatsApp") + '</a></div>';
     $("pm-d").innerHTML = h;
     $("pm-x").addEventListener("click", closeModal);
     Array.prototype.forEach.call($("pm-d").querySelectorAll(".plan"), function (b) {
@@ -1078,7 +1120,7 @@ var BNOTE = {
         $("pm-buy").href = wa(buildMsg(p, plan));
       });
     });
-    openModal($("pm"), "pm-x");
+    openModal($("pm"), "pm-x");if(offer)flashWebModalRefresh();
   }
   $("grid").addEventListener("click", function (e) {
     var b = e.target.closest(".vd"); if (!b) return;
@@ -1193,6 +1235,119 @@ document.addEventListener("click", function (e) {
   }
 
 });
+/* GOAT FLASH: reads only the public Supabase feed. No CRM data or credentials. */
+var FLASH_API = 'https://pcswvbkkwqxvijrffoqc.supabase.co/rest/v1/rpc/goat_flash_feed';
+var FLASH_PUBLIC_KEY = 'sb_publishable_Yko5CgXDwcCCYkf4_w-9Iw_IQxp9uiQ';
+var flashRows = [], flashLoaded = false, flashBusy = false, flashClock = Date.now(), flashTickBase = performance.now();
+var flashOpenId = null;
+function flashWebNow(){return flashClock + (performance.now()-flashTickBase);}
+function flashWebPrice(c){return "S/"+(c/100).toFixed(2);}
+function flashWebActive(o){return o && o.remaining>0 && Date.parse(o.starts_at)<=flashWebNow() && Date.parse(o.ends_at)>flashWebNow();}
+function flashWebTime(o){
+  var seconds=Math.max(0,Math.ceil((Date.parse(o.ends_at)-flashWebNow())/1000));
+  var pad=function(n){return String(n).padStart(2,"0");};
+  var hours=Math.floor(seconds/3600),minutes=Math.floor(seconds/60)%60;
+  return (hours>=24?Math.floor(hours/24)+"d "+pad(hours%24):pad(hours))+":"+pad(minutes)+":"+pad(seconds%60);
+}
+function flashWebOffer(id){return flashRows.find(function(o){return o.offer_id===id;});}
+function flashWebProduct(o){return P.find(function(p){return p.id===o.catalog_id;});}
+function flashWebValidate(o){
+  return o&&typeof o.offer_id==="string"&&/^fl_[a-zA-Z0-9_-]{1,90}$/.test(o.offer_id)&&
+    typeof o.catalog_id==="string"&&[o.regular_cents,o.promo_cents,o.capacity,o.remaining].every(Number.isSafeInteger)&&
+    o.regular_cents>o.promo_cents&&o.promo_cents>0&&o.capacity>0&&o.remaining>=0&&o.remaining<=o.capacity&&
+    Number.isFinite(Date.parse(o.starts_at))&&Number.isFinite(Date.parse(o.ends_at))&&
+    flashWebProduct(o)&&flashWebProduct(o).price!==null&&Math.round(flashWebProduct(o).price*100)===o.regular_cents;
+}
+function flashWebMessage(o,p){
+  return HI+"Me interesa la oferta GOAT FLASH de "+p.name+" por "+flashWebPrice(o.promo_cents)+
+    (p.dur?" ("+p.dur+")":"")+". ¿Me confirmas disponibilidad y cómo realizar el pago? Código: "+o.offer_id;
+}
+function flashWebRender(){
+  var list=flashRows.filter(function(o){return Date.parse(o.ends_at)>flashWebNow()&&Date.parse(o.starts_at)<=flashWebNow();});
+  var target=$("flash-grid"),status=$("flash-status"),nav=$("flash-nav");
+  var active=list.filter(flashWebActive);
+  nav.classList.toggle("flash-nav-live",active.length>0);
+  $("flash-nav-count").textContent=active.length?String(active.length):"";
+  $("flash-nav-count").hidden=!active.length;
+  if(!list.length){
+    target.innerHTML="";
+    status.textContent=flashLoaded?"No hay ofertas activas en este momento. ¡Vuelve pronto!":"No pudimos consultar las ofertas ahora. El catálogo sigue disponible.";
+    status.hidden=false;
+  }else{
+    status.hidden=true;
+    target.innerHTML=list.map(function(o){
+      var p=flashWebProduct(o),live=flashWebActive(o),percent=Math.floor(100*(o.regular_cents-o.promo_cents)/o.regular_cents);
+      return '<article class="flash-offer" data-flash-card="'+o.offer_id+'">'+
+      '<div class="flash-art">'+imgTag(p)+'<span class="flash-discount">−'+percent+'%</span></div>'+
+      '<div class="flash-info"><div class="flash-title"><h3>'+p.name+'</h3><span class="flash-state '+(live?'live':'')+'">'+(live?'Oferta activa':'Agotada')+'</span></div>'+
+      '<p class="flash-mode">'+p.mod+(p.dur?' · '+p.dur:'')+'</p>'+
+      '<div class="flash-prices"><del>'+flashWebPrice(o.regular_cents)+'</del><strong>'+flashWebPrice(o.promo_cents)+'</strong></div>'+
+      '<div class="flash-metrics"><div><span>Termina en</span><b class="flash-clock" data-flash-clock="'+o.offer_id+'">'+flashWebTime(o)+'</b></div><div><span>Cupos disponibles</span><b>'+o.remaining+' de '+o.capacity+'</b></div></div>'+
+      '<div class="flash-progress" role="progressbar" aria-label="Cupos consumidos" aria-valuemin="0" aria-valuemax="'+o.capacity+'" aria-valuenow="'+(o.capacity-o.remaining)+'"><i style="width:'+((o.capacity-o.remaining)*100/o.capacity)+'%"></i></div>'+
+      '<p class="flash-note">Hasta agotar cupos. No acumula otros descuentos.</p>'+
+      '<div class="flash-actions"><button class="flash-details" type="button" data-flash-detail="'+o.offer_id+'">Ver condiciones</button>'+
+      (live?'<a class="flash-buy" data-flash-buy="'+o.offer_id+'" href="'+wa(flashWebMessage(o,p))+'" target="_blank" rel="noopener noreferrer">Consultar oferta</a>':'<button class="flash-buy" type="button" disabled>Sin cupos</button>')+'</div></div></article>';
+    }).join("");
+  }
+  flashWebModalRefresh();
+}
+function flashWebModalRefresh(){
+  if(!flashOpenId||!$("pm").classList.contains("open"))return;
+  var offer=flashWebOffer(flashOpenId),buy=$("pm-buy"),note=$("flash-modal-note");
+  if(!buy||!note)return;
+  var live=flashWebActive(offer);
+  if(!live){buy.removeAttribute("href");buy.setAttribute("aria-disabled","true");buy.textContent="Oferta no disponible";note.textContent="La promoción ya no está disponible o no pudo verificarse. Consulta el catálogo regular.";}
+  else{buy.href=wa(flashWebMessage(offer,flashWebProduct(offer)));buy.removeAttribute("aria-disabled");buy.textContent="💬 Consultar oferta por WhatsApp";note.textContent=offer.remaining+" cupos disponibles · "+flashWebTime(offer)+" · Sujeto a confirmación antes del pago.";}
+}
+async function flashWebRefresh(){
+  if(flashBusy||document.hidden)return;
+  flashBusy=true;
+  var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort();},8000);
+  var start=performance.now();
+  try{
+    var response=await fetch(FLASH_API,{method:"POST",cache:"no-store",credentials:"omit",headers:{"apikey":FLASH_PUBLIC_KEY,"Content-Type":"application/json"},body:"{}",signal:ctrl.signal});
+    if(!response.ok)throw Error("feed");
+    var data=await response.json();
+    if(!data||!Array.isArray(data.offers)||!Number.isFinite(Date.parse(data.server_now)))throw Error("feed inválido");
+    flashClock=Date.parse(data.server_now)+(performance.now()-start)/2;flashTickBase=performance.now();
+    var next=data.offers.filter(flashWebValidate),changed=JSON.stringify(next)!==JSON.stringify(flashRows)||!flashLoaded;
+    flashRows=next;flashLoaded=true;
+    if(changed)flashWebRender();
+    else flashWebModalRefresh();
+  }catch(err){
+    flashRows=[];flashLoaded=false;flashWebRender();
+  }finally{clearTimeout(timer);flashBusy=false;}
+}
+function flashWebOnTick(){
+  var expired=flashRows.some(function(o){return Date.parse(o.ends_at)<=flashWebNow();});
+  if(expired){flashRows=flashRows.filter(function(o){return Date.parse(o.ends_at)>flashWebNow();});flashWebRender();return;}
+  document.querySelectorAll("[data-flash-clock]").forEach(function(el){var o=flashWebOffer(el.dataset.flashClock);if(o)el.textContent=flashWebTime(o);});
+  flashWebModalRefresh();
+}
+function flashWebAnalytics(name,o){
+  var p=flashWebProduct(o);
+  trackEvent(name,{offer_id:o.offer_id,product_id:p.id,product_name:p.name,catalog_category:p.cat,promo_price:o.promo_cents/100,available_slots:o.remaining,currency:"PEN"});
+}
+$("flash-grid").addEventListener("click",function(e){
+  var detail=e.target.closest("[data-flash-detail]"),buy=e.target.closest("[data-flash-buy]");
+  if(detail){var o=flashWebOffer(detail.dataset.flashDetail);if(!o)return;var p=flashWebProduct(o);flashWebAnalytics("flash_details_click",o);analyticsProduct=p;openProduct(p,o);return;}
+  if(buy){var item=flashWebOffer(buy.dataset.flashBuy);if(!flashWebActive(item)){e.preventDefault();flashWebRefresh();return;}flashWebAnalytics("flash_whatsapp_click",item);}
+});
+$("pm-d").addEventListener("click",function(e){
+  if(!flashOpenId||!e.target.closest("#pm-buy"))return;
+  var o=flashWebOffer(flashOpenId);
+  if(!flashWebActive(o)){e.preventDefault();flashWebModalRefresh();return;}
+  flashWebAnalytics("flash_whatsapp_click",o);
+});
+$("flash-nav").addEventListener("click",function(){trackEvent("flash_section_click",{origin:"navigation"});});
+$("flash-hero").addEventListener("click",function(){trackEvent("flash_section_click",{origin:"hero"});});
+$("flash-rewards").addEventListener("click",function(){ $("open-rg").click();trackEvent("referral_program_click",{origin:"homepage_card"}); });
+flashWebRefresh();
+setInterval(flashWebOnTick,1000);
+setInterval(flashWebRefresh,30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)flashWebRefresh();});
+window.addEventListener("focus",flashWebRefresh);
+
   render();
 })();
 </script>
